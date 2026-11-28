@@ -99,7 +99,7 @@ function askYesNo() {
 
 function aptInstall() {
     case "${1}" in
-        precise) aptPkgs="${precisePkgs}";;
+        precise|trusty) aptPkgs="${precisePkgs}";;
         squeeze) aptPkgs="${squeezePkgs}";;
         *) ;;
     esac
@@ -145,7 +145,7 @@ function installBrews() {
 
         # Create string of missing Homebrew formulae
         for formula in ${brews}; do
-            test "${installedBrews#*$formula}" == "${installedBrews}" && ${missingBrews}="${missingBrews} ${formula}"
+            test "${installedBrews#*$formula}" == "${installedBrews}" && missingBrews="${missingBrews} ${formula}"
         done
 
         if [ ! "${missingBrews}" == "" ]; then
